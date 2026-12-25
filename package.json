@@ -1,0 +1,25 @@
+{
+  "name": "inline-audio-loop",
+  "version": "0.1.1",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint src manifest.json",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "build": "esbuild src/plugin.entry.ts --bundle --external:obsidian --format=cjs --platform=browser --target=es2020 --outfile=main.js"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "globals": "^17.15.1",
+    "jsdom": "^30.1.3",
+    "obsidian": "^1.14.4",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

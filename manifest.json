@@ -1,0 +1,9 @@
+{
+  "id": "inline-audio-loop",
+  "name": "Inline Audio",
+  "version": "0.1.1",
+  "minAppVersion": "1.5.0",
+  "description": "Loop an audio clip, adjust playback speed, and seek within a recording directly in Reading view.",
+  "author": "sunhao",
+  "isDesktopOnly": false
+}

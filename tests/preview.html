@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>随文听 · 播放器验证</title>
+<!-- Reproduce Obsidian's default thumb offset, including its dragging state. -->
+<style>
+input[type="range"]::-webkit-slider-runnable-track{height:6px;appearance:none}
+input[type="range"]::-webkit-slider-thumb{position:relative;top:-6px;transition:0.1s linear}
+input[type="range"]:where(:not(:disabled))::-webkit-slider-thumb:active{top:-8px;width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="/styles.css">
+<style>
+body{font-family:system-ui,sans-serif;padding:30px;max-width:900px;margin:auto;background:var(--background-primary,#fff);color:var(--text-normal,#262630)}
+body.dark{--background-primary:#202027;--background-secondary:#292931;--background-modifier-border:#464650;--background-modifier-hover:#383341;--text-normal:#e4e4ed;--text-muted:#b2b2c2;--interactive-accent:#aa8bed;--text-on-accent:#1b122c}
+h1{font-size:25px;margin:12px 0 34px}h2{font-size:18px;margin-top:28px}p{line-height:1.8;color:var(--text-muted,#666)}.narrow{width:320px;max-width:100%}button{cursor:pointer}pre{white-space:pre-wrap}
+body.demo{box-sizing:border-box;margin:0;max-width:none;padding:44px;background:#fafafa;color:#222336}
+.demo h1,.demo p,.demo #theme,.demo #check,.demo #result{display:none}
+.demo h2{margin:0 0 14px;font-size:20px;letter-spacing:-.3px}
+.demo h2:nth-of-type(2){margin-top:32px}
+.demo .narrow{width:350px}
+</style></head><body>
+<h1>Inline Audio · 随文听</h1><h2>Listening practice</h2>
+<audio src="/sample.mp3" controls preload="metadata"></audio>
+<p>Listen once, then repeat the clip at a slower speed.</p>
+<h2>Mobile layout</h2><div class="narrow"><audio src="/sample.mp3" controls preload="metadata"></audio></div>
+<p>默认单次播放 · 点击循环图标启用单曲循环 · ⋯ 展开设置</p>
+<button id="theme">切换浅色／深色</button> <button id="check">运行无声媒体测试</button><pre id="result" role="status"></pre>
+<script src="/preview.js"></script></body></html>

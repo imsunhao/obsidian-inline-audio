@@ -1,0 +1,54 @@
+name: Check and package Inline Audio
+on:
+  push:
+    branches: [main]
+    tags: ['*.*.*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Check version and tag
+        run: |
+          node -e 'const m = require("./manifest.json"); if (m.version !== require("./package.json").version || m.minAppVersion !== require("./versions.json")[m.version] || (process.env.GITHUB_REF_TYPE === "tag" && process.env.GITHUB_REF_NAME !== m.version)) process.exit(1)'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: inline-audio-loop
+          if-no-files-found: error
+          path: |
+            main.js
+            manifest.json
+            styles.css
+
+  draft:
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: inline-audio-loop
+      - name: Prepare release for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Inline Audio $GITHUB_REF_NAME" --generate-notes main.js manifest.json styles.css
